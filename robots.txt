@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://islomjon6660.github.io/randa-mebel/sitemap.xml
