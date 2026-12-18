@@ -26,9 +26,12 @@
     a { color: var(--a); }
     .w { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
     header { border-bottom: 1px solid #e3ecea; background: #fff; position: sticky; top: 0; z-index: 5; }
-    header .w { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; flex-wrap: wrap; }
+    header .w { display: flex; align-items: center; gap: 16px; min-height: 60px; flex-wrap: wrap; }
     .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--q); font-weight: 800; font-style: italic; font-size: 24px; }
     .logo img { width: 36px; height: 36px; }
+    nav.bol { flex: 1; }
+    nav.bol a { text-decoration: none; font-weight: 700; padding: 6px 10px; border-radius: 6px; }
+    nav.bol a[aria-current] { background: var(--f); }
     nav.til { display: flex; gap: 4px; flex-wrap: wrap; }
     nav.til a { text-decoration: none; font-size: 14px; padding: 4px 9px; border-radius: 6px; color: var(--m); }
     nav.til a[aria-current] { background: var(--a); color: #fff; }
@@ -52,6 +55,22 @@
     .rasm { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
     figure { margin: 0; }
     figcaption { font-size: 14px; text-align: center; margin-top: 8px; opacity: .8; }
+    .dlar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .dk { display: block; text-decoration: none; color: var(--m); background: var(--f); border-radius: 12px; overflow: hidden; transition: transform .15s; }
+    .dk:hover { transform: translateY(-3px); }
+    .dk .th { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
+    .dk .th img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .dk .th::after { content: "▶"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 58px; height: 40px; border-radius: 10px; background: rgba(204, 0, 0, .9); color: #fff; font-size: 18px; display: flex; align-items: center; justify-content: center; }
+    .dk span { display: block; padding: 12px 14px 0; font-size: 13px; opacity: .75; }
+    .dk b { display: block; padding: 2px 14px 14px; color: var(--q); font-size: 17px; }
+    .dars { padding: 28px 20px 40px; }
+    .dars .yo { font-size: 14px; margin: 0 0 10px; }
+    .dars h1 { font-size: 32px; }
+    .video { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000; box-shadow: 0 10px 30px rgba(8, 70, 63, .18); }
+    .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .dars .meta { font-size: 14px; opacity: .75; margin: 12px 0 4px; }
+    .dars .izoh { font-size: 18px; max-width: 820px; }
+    .dars .tug { margin: 18px 0; }
     .narx { display: flex; gap: 20px; flex-wrap: wrap; }
     .narx div { flex: 1 1 240px; border: 2px solid #dbe7e5; border-radius: 14px; padding: 22px; text-align: center; position: relative; }
     .narx div.y { border-color: var(--a); }
@@ -66,13 +85,14 @@
     .kalit small { flex-basis: 100%; font-size: 14px; }
     footer { background: var(--q); color: #d8ecea; padding: 26px 0; font-size: 14px; }
     footer a { color: #fff; }
-    @media (max-width: 860px) { .hero .w, .rasm { grid-template-columns: 1fr; } .imk { grid-template-columns: 1fr 1fr; } h1 { font-size: 30px; } }
-    @media (max-width: 520px) { .imk { grid-template-columns: 1fr; } }
+    @media (max-width: 860px) { .hero .w, .rasm { grid-template-columns: 1fr; } .imk, .dlar { grid-template-columns: 1fr 1fr; } h1, .dars h1 { font-size: 28px; } }
+    @media (max-width: 520px) { .imk, .dlar { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
 <header><div class="w">
-  <a class="logo" href="../"><img src="../logo.png" alt="Randa logo">Randa</a>
+  <a class="logo" href="../tg/"><img src="../logo.png" alt="Randa logo">Randa</a>
+  <nav class="bol"><a href="../tg/darslar/">🎬 Дарсҳо</a></nav>
   <nav class="til"><a href="../" hreflang="uz" lang="uz">O'zbekcha</a><a href="../kk/" hreflang="kk" lang="kk">Қазақша</a><a href="../ky/" hreflang="ky" lang="ky">Кыргызча</a><a href="../tg/" hreflang="tg" lang="tg" aria-current="page">Тоҷикӣ</a><a href="../tk/" hreflang="tk" lang="tk">Türkmençe</a></nav>
 </div></header>
 <main>
@@ -86,7 +106,7 @@
     <p class="lead">Мебели шкаф, ошхона ва хонаи хобро дар 3D кашед — Randa маҳкамкунакҳоро худаш мегузорад, бурриш ва сметаро худаш ҳисоб мекунад.</p>
     <div class="tug">
       <a class="btn a" href="https://github.com/islomjon6660/1zum-yangilanish/releases/latest/download/Randa_Setup.exe">⬇ Боргирӣ (Windows)</a>
-      <a class="btn b" href="https://t.me/islombek666" rel="noopener">✈ Тамос тавассути Telegram</a>
+      <a class="btn b" href="https://t.me/islombek666" rel="noopener">✈ Тамос тавассути Telegram</a><a class="btn b" href="https://wa.me/998934066660" rel="noopener">💬 Навиштан тавассути WhatsApp</a>
     </div>
     <div class="talab">Windows 10 / 11 (64-bit)</div>
   </div>
@@ -95,6 +115,12 @@
 <section><div class="w">
   <h2>Имкониятҳо</h2>
   <div class="imk"><div><i>🧊</i><b>Лоиҳакашӣ дар 3D</b><p>Мебели шкаф, ошхона ва хонаи хобро дар 3D кашед; деворҳои хона, намуди перспективӣ ва проексияҳо.</p></div><div><i>🔩</i><b>Маҳкамкунакҳои худкор</b><p>Евровинт, эксцентрик, шкант, нигоҳдорандаи раф ва петля худ ба худ гузошта мешаванд; дар реҷаи скелет дар ҷояшон намоёнанд.</p></div><div><i>🧾</i><b>Смета ва ҳисобот</b><p>Миқдор ва нархи мавод, кромка ва фурнитура ба таври худкор ҳисоб карда мешавад.</p></div><div><i>✂️</i><b>Бурриш (крой)</b><p>Рӯйхати қисмҳо ва харитаи бурриш; файлҳои MPR ва XML барои дастгоҳи CNC.</p></div><div><i>🔁</i><b>Bazis ва GibLab</b><p>Лоиҳаро бо як тугма ба BAZIS (.b3d) ва GibLab гузаронед; воридот аз PRO100.</p></div><div><i>📚</i><b>Китобхона</b><p>Модулҳои тайёр (ошхона, шкаф, хонаи хоб), мавод ва текстураҳо — кашола карда гузоред.</p></div><div><i>🚪</i><b>Аниматсия</b><p>Кушодашавии дарҳо ва қуттиҳоро ба мизоҷ дар 3D нишон диҳед.</p></div><div><i>📏</i><b>Randa zamer</b><p>Хонаро бо телефон чен кунед ва ба Randa ворид намоед.</p></div></div>
+</div></section>
+<section id="darslar"><div class="w">
+  <h2>Дарсҳо</h2>
+  <p>Видео бо забони ӯзбекӣ.</p>
+  <div class="dlar"><a class="dk" href="../tg/darslar/1/"><div class="th"><img src="https://i.ytimg.com/vi/1BaEqyTU9B0/hqdefault.jpg" alt="Насб: боргирӣ ва насби Randa" loading="lazy" width="480" height="360"></div><span>Дарси 1 · 45 дақ.</span><b>Насб: боргирӣ ва насби Randa</b></a><a class="dk" href="../tg/darslar/2/"><div class="th"><img src="https://i.ytimg.com/vi/4lnzBTpGqW0/hqdefault.jpg" alt="Кор бо Randa (идома)" loading="lazy" width="480" height="360"></div><span>Дарси 2 · 57 дақ.</span><b>Кор бо Randa (идома)</b></a><a class="dk" href="../tg/darslar/3/"><div class="th"><img src="https://i.ytimg.com/vi/bMtqwCVKoz0/hqdefault.jpg" alt="Танзимот, модулҳо ва фурнитура" loading="lazy" width="480" height="360"></div><span>Дарси 3 · 41 дақ.</span><b>Танзимот, модулҳо ва фурнитура</b></a></div>
+  <p><a href="../tg/darslar/">Ҳамаи дарсҳо →</a></p>
 </div></section>
 <section><div class="w">
   <h2>Суратҳо аз барнома</h2>
@@ -117,10 +143,10 @@
 </div></section>
 <section id="aloqa"><div class="w">
   <h2>Тамос</h2>
-  <p>Telegram: <a href="https://t.me/islombek666" rel="noopener">@islombek666</a></p>
+  <p>Telegram: <a href="https://t.me/islombek666" rel="noopener">@islombek666</a><br>WhatsApp: <a href="https://wa.me/998934066660" rel="noopener">+998 93 406 66 60</a><br>Телефон: <a href="tel:+998934066660">+998 93 406 66 60</a></p>
   <div class="tug"><a class="btn a" href="https://github.com/islomjon6660/1zum-yangilanish/releases/latest/download/Randa_Setup.exe">⬇ Боргирӣ (Windows)</a></div>
 </div></section>
 </main>
-<footer><div class="w">Randa — барномаи лоиҳакашии мебел · © 2026 · <a href="https://t.me/islombek666" rel="noopener">Telegram</a></div></footer>
+<footer><div class="w">Randa — барномаи лоиҳакашии мебел · © 2026 · <a href="../tg/darslar/">Дарсҳо</a> · <a href="https://t.me/islombek666" rel="noopener">Telegram</a> · <a href="https://wa.me/998934066660" rel="noopener">WhatsApp</a></div></footer>
 </body>
 </html>
