@@ -2,6 +2,8 @@
 <html lang="uz">
 <head>
   <meta charset="utf-8">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'sha384-Q2DlGZZKvMDyA0V4pfadnD06h1WwkZFG0J07WdPoFFPCTqWa+KyEUOz/jBljXXbt' 'sha384-o5r2hthcCIADNGol0psOz9Y01Y5eaEB7xfiFBjjSzxaXap30GRIJbzxcjid/SLf/'; style-src 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>3-dars: Sozlamalar, modullar va furnitura — Randa</title>
   <meta name="description" content="Asosiy sozlamalar, 3D da shkaf yig'ish, kutubxonadagi tayyor modullar (oshxona, shkaflar, yotoqxona, loft…), ko'rinishlar (perspektiva, aksonometriya, 2D) va yevrovint, eksentrik, polka ushlagich hisobini chiqarish.">
@@ -114,10 +116,11 @@
 </div>
 </main>
 <footer><div class="w">Randa — mebel loyihalash dasturi · © 2026 · <a href="../../darslar/">Darslar</a> · <a href="https://t.me/islombek666" rel="noopener">Telegram</a> · <a href="https://wa.me/998934066660" rel="noopener">WhatsApp</a></div></footer>
-<script>(function aksiyaYukla(oxiri, manzil) {
+<script>(function aksiyaYukla(oxiri, manzil, imzo) {
   if (Date.now() >= oxiri) return;
   const script = document.createElement('script');
+  script.integrity = imzo;
   script.src = manzil;
   document.body.append(script);
-})(1804705200000,"../../hayit-2027.js")</script></body>
+})(1804705200000,"../../hayit-2027.js","sha384-o5r2hthcCIADNGol0psOz9Y01Y5eaEB7xfiFBjjSzxaXap30GRIJbzxcjid/SLf/")</script></body>
 </html>
